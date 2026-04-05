@@ -1,0 +1,9 @@
+node_modules/
+dist/
+payme.db
+*.db
+*.db-shm
+*.db-wal
+.env
+.claude
+.history
