@@ -1,6 +1,7 @@
 import { v4 as uuidv4 } from "uuid";
 import db from "../db/database";
 import { Order, OrderItem, OrderWithItems } from "../types";
+import logger from "../logger";
 
 interface OrderItemInput {
   product_id: string;
@@ -79,6 +80,12 @@ export function createOrder(items: OrderItemInput[]): OrderWithItems {
   });
 
   const { total, items: resolvedItems } = createOrderTx(items);
+
+  logger.info("Order created", {
+    orderId,
+    total,
+    itemCount: resolvedItems.length,
+  });
 
   return {
     id: orderId,
